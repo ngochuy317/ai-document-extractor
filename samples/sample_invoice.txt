@@ -1,0 +1,10 @@
+ABC Supplier Ltd.
+Invoice Number: INV-001
+Document Date: 2026-05-26
+Customer: BigC
+Currency: USD
+
+Item | Quantity | Unit | Unit Price | Amount
+Rice | 100 | kg | 2.5 | 250
+
+Total Amount: 250
