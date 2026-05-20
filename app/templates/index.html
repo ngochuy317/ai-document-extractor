@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <style>
+      :root {
+        --bg: #f7f3eb;
+        --panel: #fffaf2;
+        --ink: #1f2933;
+        --muted: #52606d;
+        --accent: #0f766e;
+        --accent-2: #f59e0b;
+        --border: #e8dcc7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(245, 158, 11, 0.18), transparent 28%),
+          linear-gradient(135deg, #fbf7ef, #f1eadc);
+        min-height: 100vh;
+      }
+
+      .shell {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 48px 20px 80px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .card {
+        background: rgba(255, 250, 242, 0.92);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: 0 22px 60px rgba(31, 41, 51, 0.08);
+      }
+
+      h1, h2 {
+        margin-top: 0;
+      }
+
+      h1 {
+        font-size: clamp(2.1rem, 5vw, 3.4rem);
+        line-height: 1.05;
+        margin-bottom: 16px;
+      }
+
+      p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 999px;
+        background: rgba(15, 118, 110, 0.1);
+        color: var(--accent);
+        padding: 8px 14px;
+        font-size: 0.9rem;
+        margin-bottom: 16px;
+      }
+
+      .stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .chip {
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid var(--border);
+        padding: 8px 12px;
+        font-size: 0.92rem;
+      }
+
+      form {
+        display: grid;
+        gap: 14px;
+      }
+
+      input[type="file"],
+      select,
+      button {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        padding: 13px 14px;
+        font: inherit;
+      }
+
+      button {
+        background: linear-gradient(135deg, var(--accent), #115e59);
+        border: none;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button.secondary {
+        background: linear-gradient(135deg, var(--accent-2), #d97706);
+      }
+
+      .grid {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      pre {
+        margin: 0;
+        background: #11212d;
+        color: #f0f4f8;
+        border-radius: 18px;
+        padding: 18px;
+        overflow: auto;
+        min-height: 280px;
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      a {
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="card">
+          <div class="badge">Prototype • AI document automation</div>
+          <h1>Upload a trade document and turn it into structured data.</h1>
+          <p>
+            This prototype accepts PDF and TXT files, extracts raw text, sends the
+            content through an LLM extraction pipeline, validates the response with
+            Pydantic, and lets you export the final result as JSON or CSV.
+          </p>
+          <div class="stack">
+            <span class="chip">FastAPI</span>
+            <span class="chip">OpenAI</span>
+            <span class="chip">Pydantic</span>
+            <span class="chip">pypdf</span>
+            <span class="chip">Docker-ready</span>
+          </div>
+          <div class="links">
+            <a href="/docs" target="_blank" rel="noreferrer">Open Swagger</a>
+            <a href="/health" target="_blank" rel="noreferrer">Health Check</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Run Extraction</h2>
+          <form id="extract-form">
+            <input id="document-file" type="file" name="file" accept=".pdf,.txt" required />
+            <button type="submit">Extract JSON</button>
+          </form>
+
+          <h2 style="margin-top: 24px;">Export Result</h2>
+          <form id="export-form">
+            <input id="export-file" type="file" name="file" accept=".pdf,.txt" required />
+            <select id="export-format" name="export_format">
+              <option value="json">JSON</option>
+              <option value="csv">CSV</option>
+            </select>
+            <button class="secondary" type="submit">Download Export</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2>Structured Output</h2>
+          <pre id="result-panel">Submit a document to see the extracted JSON here.</pre>
+        </div>
+        <div class="card">
+          <h2>How It Works</h2>
+          <pre>Upload Document
+  -> Text Parser
+  -> OpenAI Extraction
+  -> Pydantic Validation
+  -> JSON / CSV Export
+
+If OPENAI_API_KEY is missing, the app falls back to a deterministic mock extractor
+so the prototype can still be demonstrated locally.</pre>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const extractForm = document.getElementById("extract-form");
+      const exportForm = document.getElementById("export-form");
+      const resultPanel = document.getElementById("result-panel");
+
+      extractForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const formData = new FormData(extractForm);
+        resultPanel.textContent = "Processing document...";
+
+        const response = await fetch("/extract", {
+          method: "POST",
+          body: formData,
+        });
+
+        const payload = await response.json();
+        resultPanel.textContent = JSON.stringify(payload, null, 2);
+      });
+
+      exportForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const formData = new FormData(exportForm);
+        const response = await fetch("/extract/export", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) {
+          const error = await response.text();
+          resultPanel.textContent = error;
+          return;
+        }
+
+        const blob = await response.blob();
+        const contentDisposition = response.headers.get("Content-Disposition") || "attachment; filename=export.bin";
+        const match = contentDisposition.match(/filename="?([^"]+)"?/);
+        const fileName = match ? match[1] : "export.bin";
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = fileName;
+        anchor.click();
+        URL.revokeObjectURL(url);
+      });
+    </script>
+  </body>
+</html>
