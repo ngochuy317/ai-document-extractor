@@ -162,6 +162,7 @@ curl -X POST "http://127.0.0.1:8000/extract" \
 ```json
 {
   "document_type": "invoice",
+  "extraction_mode": "mock",
   "invoice_number": "INV-001",
   "purchase_order_number": null,
   "supplier": "ABC Supplier Ltd.",
