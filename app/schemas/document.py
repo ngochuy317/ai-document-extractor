@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field, field_validator
 
 
 DocumentType = Literal["invoice", "packing_list", "purchase_order", "unknown"]
+ExtractionMode = Literal["openai", "mock"]
 
 
 class LineItem(BaseModel):
@@ -17,6 +18,7 @@ class LineItem(BaseModel):
 
 class ExtractedDocument(BaseModel):
     document_type: DocumentType = "unknown"
+    extraction_mode: ExtractionMode = "mock"
     invoice_number: str | None = None
     purchase_order_number: str | None = None
     supplier: str | None = None

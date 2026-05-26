@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import date, datetime
 import json
+import logging
 import re
 from typing import Any
 
@@ -31,6 +32,9 @@ Rules:
 """
 
 
+logger = logging.getLogger(__name__)
+
+
 class LLMExtractionService:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
@@ -47,6 +51,7 @@ class LLMExtractionService:
     def extract_structured_document(self, raw_text: str) -> ExtractedDocument:
         trimmed_text = raw_text[: self.settings.max_input_chars]
         if self.settings.use_mock_llm or self.client is None:
+            logger.info("Using mock extraction mode for document processing.")
             return self._mock_extract(trimmed_text)
 
         try:
@@ -67,8 +72,12 @@ class LLMExtractionService:
                 ],
             )
             content = response.choices[0].message.content or "{}"
-            return ExtractedDocument.model_validate(json.loads(content))
+            document = ExtractedDocument.model_validate(json.loads(content))
+            document.extraction_mode = "openai"
+            logger.info("Using OpenAI extraction mode for document processing.")
+            return document
         except Exception:
+            logger.exception("OpenAI extraction failed. Falling back to mock extraction.")
             return self._mock_extract(trimmed_text)
 
     def _mock_extract(self, raw_text: str) -> ExtractedDocument:
@@ -81,6 +90,7 @@ class LLMExtractionService:
 
         return ExtractedDocument(
             document_type=document_type,
+            extraction_mode="mock",
             invoice_number=self._extract_token(raw_text, [r"invoice\s*(?:number|no\.?|#)"]),
             purchase_order_number=self._extract_token(raw_text, [r"purchase\s*order\s*(?:number|no\.?|#)", r"po\s*(?:number|no\.?|#)"]),
             supplier=self._extract_label_value(raw_text, ["supplier", "seller", "exporter"]) or self._fallback_company(raw_text),

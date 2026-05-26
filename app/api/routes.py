@@ -34,8 +34,9 @@ def get_export_service() -> ExportService:
 @router.get("/ui", response_class=HTMLResponse)
 def root(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(
+        request,
         "index.html",
-        {"request": request, "title": get_settings().app_name},
+        {"title": get_settings().app_name},
     )
 
 
