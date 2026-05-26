@@ -1,0 +1,18 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#EDF4FF"/>
+  <rect x="60" y="40" width="1160" height="640" rx="28" fill="white" stroke="#D2E3F7"/>
+  <rect x="90" y="90" width="1100" height="72" rx="20" fill="#E6F4EA"/>
+  <rect x="120" y="220" width="1040" height="96" rx="20" fill="#F7FAFC" stroke="#D9E2EC"/>
+  <rect x="120" y="344" width="1040" height="96" rx="20" fill="#F7FAFC" stroke="#D9E2EC"/>
+  <rect x="120" y="468" width="1040" height="96" rx="20" fill="#F7FAFC" stroke="#D9E2EC"/>
+  <text x="115" y="137" fill="#137333" font-family="Arial, sans-serif" font-size="34" font-weight="700">FastAPI Swagger Docs</text>
+  <text x="150" y="280" fill="#1F2933" font-family="Arial, sans-serif" font-size="28" font-weight="700">POST /upload</text>
+  <text x="150" y="404" fill="#1F2933" font-family="Arial, sans-serif" font-size="28" font-weight="700">POST /extract</text>
+  <text x="150" y="528" fill="#1F2933" font-family="Arial, sans-serif" font-size="28" font-weight="700">POST /extract/export</text>
+  <rect x="915" y="246" width="180" height="42" rx="14" fill="#2563EB"/>
+  <rect x="915" y="370" width="180" height="42" rx="14" fill="#2563EB"/>
+  <rect x="915" y="494" width="180" height="42" rx="14" fill="#2563EB"/>
+  <text x="960" y="274" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="20" font-weight="700">Try it out</text>
+  <text x="960" y="398" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="20" font-weight="700">Try it out</text>
+  <text x="960" y="522" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="20" font-weight="700">Try it out</text>
+</svg>
